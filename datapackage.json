@@ -1,0 +1,286 @@
+{
+  "name": "us-senate-elections",
+  "title": "US Senate Election Results by State, 1976 to 2024",
+  "description": "US Senate elections from 1976 to 2024, state by state: votes for each candidate, the leader's margin, and how many races were close. Most are not: about one race in six was decided by less than 5 points, and almost half by 20 points or more. From the MIT Election Data and Science Lab.",
+  "status": "enriched",
+  "version": "2026.12.0",
+  "keywords": [
+    "US Senate election results",
+    "Senate results by state",
+    "Senate election margins",
+    "close Senate races",
+    "Senate elections 1976-2024",
+    "MIT Election Lab Senate",
+    "Senate vote share by party",
+    "Georgia Senate runoff results",
+    "US Senate landslides",
+    "Senate election data CSV"
+  ],
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "title": "MIT Election Data and Science Lab, U.S. Senate statewide 1976-2024, Harvard Dataverse, released under CC0 1.0",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MIT Election Data and Science Lab, 2017, \"U.S. Senate statewide 1976-2024\", Harvard Dataverse, doi:10.7910/DVN/PEJ5QU (version 8.0)",
+      "path": "https://doi.org/10.7910/DVN/PEJ5QU"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-12"
+  },
+  "resources": [
+    {
+      "path": "data/close-races-by-year.csv",
+      "name": "close-races-by-year",
+      "title": "Close races and landslides, by election year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Election year (general elections only)."
+          },
+          {
+            "name": "contested_races",
+            "type": "integer",
+            "description": "General elections with at least two named candidates, leaving out the four races flagged in senate-races (Louisiana 2002, 2014, 2016; Alaska 2022)."
+          },
+          {
+            "name": "under_5_points",
+            "type": "integer",
+            "description": "Races where the leader beat the runner-up by less than 5 percentage points of all votes cast."
+          },
+          {
+            "name": "over_20_points",
+            "type": "integer",
+            "description": "Races won by 20 percentage points or more."
+          },
+          {
+            "name": "median_margin_pct",
+            "type": "number",
+            "description": "Median margin between the top two, percentage points, 1 decimal (from unrounded margins)."
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "data/senate-races.csv",
+      "name": "senate-races",
+      "title": "One row per race and round: leader, runner-up and margin",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the election (Georgia's runoffs of January 2021 are 2021)."
+          },
+          {
+            "name": "state_po",
+            "type": "string",
+            "description": "State postal code."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State name."
+          },
+          {
+            "name": "round",
+            "type": "string",
+            "description": "general (the November election) or runoff (Georgia 1992, 2008, 2021 and 2022). Louisiana's December runoffs are not separate in the source.",
+            "constraints": {
+              "enum": [
+                "general",
+                "runoff"
+              ]
+            }
+          },
+          {
+            "name": "special",
+            "type": "boolean",
+            "description": "true for a special election to fill a vacancy."
+          },
+          {
+            "name": "total_votes",
+            "type": "integer",
+            "description": "All votes cast in the race. Blank where the source records a placeholder of one vote."
+          },
+          {
+            "name": "leader",
+            "type": "string",
+            "description": "Candidate with most votes in this round."
+          },
+          {
+            "name": "leader_party",
+            "type": "string",
+            "description": "Simplified party of the leader's main ballot line: Democrat, Republican, Libertarian or Other."
+          },
+          {
+            "name": "leader_share_pct",
+            "type": "number",
+            "description": "Leader's share of all votes cast, percent, 2 decimals. Blank where the source records a placeholder of one vote."
+          },
+          {
+            "name": "runner_up",
+            "type": "string",
+            "description": "Candidate with the second most votes."
+          },
+          {
+            "name": "runner_up_party",
+            "type": "string",
+            "description": "Simplified party of the runner-up."
+          },
+          {
+            "name": "runner_up_share_pct",
+            "type": "number",
+            "description": "Runner-up's share of all votes cast."
+          },
+          {
+            "name": "margin_pct",
+            "type": "number",
+            "description": "Leader's votes minus runner-up's, as a percent of all votes cast, 2 decimals. Blank for uncontested races."
+          },
+          {
+            "name": "uncontested",
+            "type": "boolean",
+            "description": "true where the source records one vote or a single named candidate."
+          },
+          {
+            "name": "source_problem",
+            "type": "string",
+            "description": "Why the margin isn't valid, where the source can't give one (Louisiana 2002, 2014, 2016: mixed rounds; Alaska 2022: ranked-choice first choices only). Blank otherwise."
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "state_po",
+          "special",
+          "round"
+        ]
+      }
+    },
+    {
+      "path": "data/senate-candidates.csv",
+      "name": "senate-candidates",
+      "title": "Votes for every candidate",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the election (Georgia's runoffs of January 2021 are 2021)."
+          },
+          {
+            "name": "state_po",
+            "type": "string",
+            "description": "State postal code."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State name."
+          },
+          {
+            "name": "round",
+            "type": "string",
+            "description": "general (the November election) or runoff (Georgia 1992, 2008, 2021 and 2022). Louisiana's December runoffs are not separate in the source.",
+            "constraints": {
+              "enum": [
+                "general",
+                "runoff"
+              ]
+            }
+          },
+          {
+            "name": "special",
+            "type": "boolean",
+            "description": "true for a special election to fill a vacancy."
+          },
+          {
+            "name": "candidate",
+            "type": "string",
+            "description": "Candidate name as MIT records it (upper case). Blank rows are scattered and other votes."
+          },
+          {
+            "name": "party_detailed",
+            "type": "string",
+            "description": "Party or ballot line as listed (a candidate on several lines, as in New York, has a row per line)."
+          },
+          {
+            "name": "party",
+            "type": "string",
+            "description": "MIT's simplified party: Democrat, Republican, Libertarian or Other."
+          },
+          {
+            "name": "writein",
+            "type": "boolean",
+            "description": "true for write-in votes."
+          },
+          {
+            "name": "votes",
+            "type": "integer",
+            "description": "Votes for the candidate on this line."
+          },
+          {
+            "name": "total_votes",
+            "type": "integer",
+            "description": "All votes cast in the race (the source records some uncontested Louisiana races with a placeholder of 1)."
+          },
+          {
+            "name": "vote_share_pct",
+            "type": "number",
+            "description": "votes as a percent of total_votes, 2 decimals. Blank where total_votes is the placeholder 1."
+          },
+          {
+            "name": "unofficial",
+            "type": "boolean",
+            "description": "true where MIT marks the count as unofficial."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "close-races",
+      "title": "Only about one Senate race in six is decided by less than 5 points",
+      "description": "Senate general elections decided by under 5 percentage points, by year. 146 of 841 contested races since 1976; the most were in 1980, with 13.",
+      "resourceName": "close-races-by-year",
+      "specType": "plot",
+      "spec": {
+        "height": 340,
+        "marginLeft": 56,
+        "x": {
+          "label": null,
+          "tickFormat": "d"
+        },
+        "y": {
+          "grid": true,
+          "label": "Races decided by under 5 points"
+        },
+        "marks": [
+          {
+            "type": "barY",
+            "x": "year",
+            "y": "under_5_points",
+            "fill": "#111827"
+          }
+        ]
+      }
+    }
+  ]
+}
