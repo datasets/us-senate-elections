@@ -1,7 +1,7 @@
 {
   "name": "us-senate-elections",
   "title": "US Senate Election Results by State, 1976 to 2024",
-  "description": "US Senate elections from 1976 to 2024, state by state: votes for each candidate, the leader's margin, and how many races were close. Most are not: about one race in six was decided by less than 5 points, and almost half by 20 points or more. From the MIT Election Data and Science Lab.",
+  "description": "US Senate elections from 1976 to 2024, state by state: votes for each candidate, the leader's margin, and how many races were close. Most are not: in about one general election in six the top two were less than 5 points apart, and in almost half 20 points or more. From the MIT Election Data and Science Lab.",
   "status": "enriched",
   "version": "2026.12.0",
   "keywords": [
@@ -55,12 +55,12 @@
           {
             "name": "under_5_points",
             "type": "integer",
-            "description": "Races where the leader beat the runner-up by less than 5 percentage points of all votes cast."
+            "description": "General elections where the leader was less than 5 percentage points of all votes cast ahead of the runner-up."
           },
           {
             "name": "over_20_points",
             "type": "integer",
-            "description": "Races won by 20 percentage points or more."
+            "description": "General elections where the leader was 20 percentage points or more ahead of the runner-up."
           },
           {
             "name": "median_margin_pct",
@@ -257,8 +257,8 @@
   "views": [
     {
       "name": "close-races",
-      "title": "Only about one Senate race in six is decided by less than 5 points",
-      "description": "Senate general elections decided by under 5 percentage points, by year. 146 of 841 contested races since 1976; the most were in 1980, with 13.",
+      "title": "Only about one contested Senate general election in six has a top-two gap of under 5 points",
+      "description": "Measurable contested Senate general elections where the top two candidates were less than 5 percentage points apart, by year (general-election round only, not runoffs). 146 of 841 since 1976; the most were in 1980, with 13.",
       "resourceName": "close-races-by-year",
       "specType": "plot",
       "spec": {
@@ -270,7 +270,7 @@
         },
         "y": {
           "grid": true,
-          "label": "Races decided by under 5 points"
+          "label": "Elections with a top-two gap under 5 points"
         },
         "marks": [
           {

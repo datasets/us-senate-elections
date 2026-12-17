@@ -1,15 +1,15 @@
-How often is a Senate seat really up for grabs? Less often than election-night coverage suggests. Of 841 contested Senate general elections from 1976 to 2024 that can be measured, only 146, about one in six, were decided by less than 5 points, and 379, almost half, were won by 20 points or more. This dataset has the votes for every candidate in MIT's file of Senate elections in that period, state by state, with the leader's margin in each race.
+How often is a Senate seat really up for grabs? Less often than election-night coverage suggests. Of 841 contested Senate general elections from 1976 to 2024 that can be measured, only 146, about one in six, had a gap of less than 5 points between the top two candidates, and 379, almost half, had a gap of 20 points or more. (These are general-election gaps; where a runoff followed, it is a separate round.) This dataset has the votes for every candidate in MIT's file of Senate elections in that period, state by state, with the leader's margin in each race.
 
 ## What stands out
 
-- **Close races are rare.** About six Senate races a cycle are decided by under 5 points, out of the 33 to 37 on the ballot. The median race is won by about 17 points.
-- **1980 was the exception.** Thirteen races were decided by under 5 points as Republicans took the Senate with Reagan; no cycle since has had more than 10.
+- **Close races are rare.** About six Senate general elections a cycle have a top-two gap under 5 points, out of the 33 to 37 on the ballot. The median gap is about 17 points.
+- **1980 was the exception.** Thirteen general elections had a top-two gap under 5 points as Republicans took the Senate with Reagan; no cycle since has had more than 10.
 - **The closest of all.** In Minnesota in 2008 Al Franken led Norm Coleman by 312 votes out of 2.9 million (0.01 points), after a recount. Harry Reid (Nevada, 1998) and Maria Cantwell (Washington, 2000) both won by under 0.1 points (Reid by 401 votes in MIT's count, 428 after Nevada's recount).
 - **Georgia's runoffs.** In January 2021 Jon Ossoff and Raphael Warnock won both of Georgia's seats in runoffs, by 1 and 2 points, giving Democrats control of the Senate.
 
 ## Data
 
-- `data/close-races-by-year.csv`: for each election year, how many contested general elections there were (leaving out the four flagged below), how many were decided by under 5 points and by 20 or more, and the median margin.
+- `data/close-races-by-year.csv`: for each election year, how many contested general elections there were (leaving out the four flagged below), how many had a top-two gap under 5 points and of 20 or more, and the median margin.
 - `data/senate-races.csv`: one row per race and round with the total vote, the leader and runner-up with their party and share, the margin between them and a note where the source can't give a valid margin.
 - `data/senate-candidates.csv`: votes for every candidate on every ballot line, as in the source (3,945 rows).
 
