@@ -274,14 +274,8 @@
             "type": "ordinal",
             "title": null,
             "axis": {
-              "values": [
-                1976,
-                1988,
-                2000,
-                2012,
-                2024
-              ],
-              "labelAngle": 0
+              "labelAngle": 0,
+              "labelExpr": "indexof(['1976','1988','2000','2012','2024'], ''+datum.value) >= 0 ? datum.label : ''"
             }
           },
           "y": {
