@@ -260,26 +260,52 @@
       "title": "Only about one contested Senate general election in six has a top-two gap of under 5 points",
       "description": "Measurable contested Senate general elections where the top two candidates were less than 5 percentage points apart, by year (general-election round only, not runoffs). 146 of 841 since 1976; the most were in 1980, with 13.",
       "resourceName": "close-races-by-year",
-      "specType": "plot",
+      "specType": "vega-lite",
       "spec": {
+        "width": "container",
         "height": 340,
-        "marginLeft": 56,
-        "x": {
-          "label": null,
-          "tickFormat": "d", "ticks": ["1976", "1988", "2000", "2012", "2024"]
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
         },
-        "y": {
-          "grid": true,
-          "label": "Elections with a top-two gap under 5 points"
-        },
-        "marks": [
-          {
-            "type": "barY",
-            "x": "year",
-            "y": "under_5_points",
-            "fill": "#111827"
-          }
-        ]
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "values": [
+                1976,
+                1988,
+                2000,
+                2012,
+                2024
+              ],
+              "labelAngle": 0
+            }
+          },
+          "y": {
+            "field": "under_5_points",
+            "type": "quantitative",
+            "title": "Elections with a top-two gap under 5 points"
+          },
+          "tooltip": [
+            {
+              "field": "year",
+              "type": "ordinal"
+            },
+            {
+              "field": "under_5_points",
+              "type": "quantitative",
+              "title": "Under 5 points"
+            },
+            {
+              "field": "contested_races",
+              "type": "quantitative",
+              "title": "Contested races"
+            }
+          ]
+        }
       }
     }
   ]
