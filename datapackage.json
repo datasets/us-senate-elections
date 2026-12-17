@@ -266,7 +266,7 @@
         "marginLeft": 56,
         "x": {
           "label": null,
-          "tickFormat": "d"
+          "tickFormat": "d", "ticks": [1976, 1988, 2000, 2012, 2024]
         },
         "y": {
           "grid": true,
